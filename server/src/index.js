@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { config } from './config.js';
 import { createStore } from './store.js';
 import { createAIService } from './services/ai/index.js';
@@ -8,7 +9,7 @@ import { buildSeedData } from './seed.js';
 const initialData = fs.existsSync(config.dataFile) ? undefined : await buildSeedData();
 const store = createStore({ file: config.dataFile, initialData });
 const ai = createAIService(config);
-const staticDir = new URL('../../client/dist', import.meta.url).pathname;
+const staticDir = fileURLToPath(new URL('../../client/dist', import.meta.url));
 
 const app = createApp({ store, ai, staticDir });
 

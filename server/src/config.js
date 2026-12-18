@@ -1,8 +1,10 @@
+import { fileURLToPath } from 'node:url';
+
 const env = process.env;
 
 export const config = {
   port: Number(env.PORT) || 4000,
-  dataFile: env.DATA_FILE || new URL('../data/db.json', import.meta.url).pathname,
+  dataFile: env.DATA_FILE || fileURLToPath(new URL('../data/db.json', import.meta.url)),
 
   aiProvider: (env.AI_PROVIDER || '').toLowerCase(),
 
