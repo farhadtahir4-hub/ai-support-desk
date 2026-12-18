@@ -1,0 +1,19 @@
+{
+  "name": "ai-support-desk-server",
+  "version": "1.0.0",
+  "description": "REST API for AI Support Desk: tickets, AI triage, knowledge-base powered reply suggestions",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=../.env src/index.js",
+    "dev": "node --watch --env-file-if-exists=../.env src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
